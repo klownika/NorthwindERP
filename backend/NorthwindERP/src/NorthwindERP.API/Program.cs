@@ -164,12 +164,15 @@ WebApplication app = builder.Build();
 // Primero: atrapa cualquier excepción de las capas de abajo y la convierte en JSON (400, 404, 409, 500...)
 app.UseMiddleware<ErrorHandlingMiddleware>();
 
-// Swagger en /swagger
-app.UseSwagger();
-app.UseSwaggerUI(options =>
+// Swagger en /swagger, solo en desarrollo
+if (app.Environment.IsDevelopment())
 {
-    options.DocumentTitle = "NorthwindERP API";
-});
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.DocumentTitle = "NorthwindERP API";
+    });
+}
 
 app.UseHttpsRedirection();
 
