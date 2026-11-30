@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://TU-URL.up.railway.app/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://northwinderp-production.up.railway.app/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
